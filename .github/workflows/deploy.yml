@@ -57,13 +57,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
 
       - name: Collect site files
         run: |
           mkdir _site
           cp -r *.html projects robots.txt sitemap.xml .nojekyll assets _site/
           [ -f CNAME ] && cp CNAME _site/ || true
+
+      # Pages URLs without a custom domain live under /<repo>/, so root-relative
+      # links (/assets/..., /projects) need that prefix. With a CNAME the site is
+      # served from the domain root and nothing is rewritten.
+      - name: Prefix paths for project-site URL
+        env:
+          BASE: ${{ steps.pages.outputs.base_path }}
+        run: |
+          if [ -n "$BASE" ] && [ ! -f CNAME ]; then
+            find _site -name '*.html' -exec sed -i -E "s#(href|src)=\"/([^/])#\1=\"$BASE/\2#g; s#(href|src)=\"/\"#\1=\"$BASE/\"#g" {} +
+            sed -i -E "s#u: '/#u: '$BASE/#g" _site/assets/site.js
+            echo "Rewrote root paths with base $BASE"
+          fi
 
       - uses: actions/upload-pages-artifact@v3
         with:
