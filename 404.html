@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Abdi Arale</title>
+<meta name="robots" content="noindex">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('abdi-theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))d.dataset.theme='light';}catch(e){}})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <span class="label" data-intro>HTTP 404</span>
+    <h1 data-intro style="--i:1">This route <em>doesn’t exist.</em></h1>
+    <div class="trace" data-intro style="--i:2;margin-top:28px;max-width:520px">
+      <div class="trace-step"><i>1</i><div><code>GET <span data-path style="display:inline;color:inherit;font-size:inherit;margin:0">/…</span></code><span>Request received</span></div></div>
+      <div class="trace-step is-bad"><i>!</i><div><code>404 Not Found</code><span>No page at this path</span></div></div>
+      <div class="trace-step is-good"><i>✓</i><div><code>Location: /</code><span>Head back home</span></div></div>
+    </div>
+    <div class="btn-row" data-intro style="--i:3;margin-top:28px"><a class="btn btn-primary" href="/">Back to home <span class="arrow-right" aria-hidden="true">→</span></a><a class="btn" href="/projects">Projects</a></div>
+  </div>
+</section>
+</main>
+<script>document.querySelector('[data-path]').textContent = location.pathname;</script>
+</body>
+</html>

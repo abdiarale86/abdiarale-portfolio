@@ -1,0 +1,32 @@
+<div class="message">
+  <div class="section-head" style="margin:0">
+    <span class="label" data-reveal>Contact</span>
+    <h2 class="h2" data-reveal style="--i:1">Have a question? Send me a message.</h2>
+    <p class="lead" data-reveal style="--i:2">Hiring for a DevOps or cloud role, curious how I built something, or want a second pair of eyes on your AWS setup? Ask away. I reply to every message by email.</p>
+    <div class="btn-row" data-reveal style="--i:3;margin-top:6px">
+      <a class="btn" href="https://linkedin.com/in/abdijarale" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/abdiarale86" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <form class="form" data-contact-form data-endpoint="https://formsubmit.co/ajax/A.arale86@gmail.com" novalidate data-reveal style="--i:2">
+    <div class="form-row">
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Your name"></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
+    </div>
+    <div class="field">
+      <label for="f-topic">What’s it about?</label>
+      <select id="f-topic" name="topic">
+        <option>A job opportunity</option>
+        <option>A question about a project</option>
+        <option>AWS / DevOps advice</option>
+        <option>Something else</option>
+      </select>
+    </div>
+    <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required placeholder="Hi Abdi, I wanted to ask about…"></textarea></div>
+    <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+    <div class="form-foot">
+      <span class="form-status" role="status"></span>
+      <button class="btn btn-primary" type="submit">Send message <span class="arrow-right" aria-hidden="true">→</span></button>
+    </div>
+  </form>
+</div>

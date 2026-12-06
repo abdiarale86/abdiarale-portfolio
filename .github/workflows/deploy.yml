@@ -1,0 +1,73 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: JavaScript syntax
+        run: for f in assets/*.js; do node --check "$f"; done
+
+      - name: Shared partials are in sync
+        run: python3 scripts/sync_partials.py --check
+
+      - name: HTML validation
+        run: npx --yes html-validate@8 *.html projects/*.html
+
+      - name: Internal links resolve
+        run: |
+          fail=0
+          for href in $(grep -ohE 'href="/[^"#]*' *.html projects/*.html | sed 's/href="//' | sort -u); do
+            path="${href#/}"
+            [ -z "$path" ] && path=index.html
+            if [ ! -e "$path" ] && [ ! -e "$path.html" ]; then echo "Broken link: $href"; fail=1; fi
+          done
+          exit $fail
+
+  deploy:
+    name: Deploy
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp -r *.html projects robots.txt sitemap.xml .nojekyll assets _site/
+          [ -f CNAME ] && cp CNAME _site/ || true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

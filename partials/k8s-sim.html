@@ -1,0 +1,24 @@
+<div class="sim" data-k8s data-reveal style="--i:3">
+  <div class="sim-toolbar">
+    <div class="tabs" role="tablist" aria-label="Lab exercise">
+      <button type="button" role="tab" aria-selected="true" data-k8s-scenario="scale">Scale up</button>
+      <button type="button" role="tab" aria-selected="false" data-k8s-scenario="drain">Drain a node</button>
+      <button type="button" role="tab" aria-selected="false" data-k8s-scenario="rollout">Rolling update</button>
+      <button type="button" role="tab" aria-selected="false" data-k8s-scenario="crash">Crash loop</button>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center"><span class="sim-note">Simulated · 3 worker nodes</span><button class="icon-btn" type="button" data-k8s-replay>Replay</button></div>
+  </div>
+  <div class="k8s-body">
+    <div class="k8s-term" aria-live="polite"></div>
+    <div class="k8s-cluster">
+      <div class="k8s-meta" data-k8s-meta></div>
+      <div class="k8s-nodes" aria-hidden="true">
+        <div class="k8s-node" data-node="node-a"><header>node-a<small>Ready</small></header><div class="k8s-pods"></div></div>
+        <div class="k8s-node" data-node="node-b"><header>node-b<small>Ready</small></header><div class="k8s-pods"></div></div>
+        <div class="k8s-node" data-node="node-c"><header>node-c<small>Ready</small></header><div class="k8s-pods"></div></div>
+      </div>
+      <div class="k8s-pending" aria-hidden="true">Scheduler queue: empty</div>
+      <p class="k8s-caption"></p>
+    </div>
+  </div>
+</div>
