@@ -99,17 +99,18 @@
 
     <article class="project-detail" id="eks-gitops" data-reveal style="margin-top:28px">
       <div>
-        <span class="row-kicker">Amazon EKS · GitOps · <span style="color:var(--signal)">In progress</span></span>
-        <h2>GitOps microservices platform</h2>
-        <p>I’m building an Amazon EKS platform for Google’s Online Boutique microservices demo. Terraform provisions the infrastructure, and Argo CD deploys Helm releases from Git.</p>
-        <div class="flow" style="margin-top:18px" role="group" aria-label="Delivery path"><span>Terraform</span><i>→</i><span>EKS</span><i>←</i><span>Argo CD</span><i>←</i><span>Helm in Git</span></div>
-        <ul class="tags" style="margin-top:14px"><li>Terraform</li><li>Amazon EKS</li><li>Argo CD</li><li>Helm</li></ul>
+        <span class="row-kicker">Amazon EKS · GitOps · Supply-chain security</span>
+        <h2>Secure GitOps platform on Amazon EKS</h2>
+        <p>An EKS platform running Google’s Online Boutique (11 gRPC microservices) where the cluster only runs images this repository’s pipeline built, scanned, signed and described with an SBOM. Anything else is rejected at admission, even if someone applies it by hand with <code>kubectl</code>.</p>
+        <div class="flow" style="margin-top:18px" role="group" aria-label="Delivery path"><span>Trivy</span><i>→</i><span>ECR</span><i>→</i><span>SBOM + cosign</span><i>→</i><span>Argo CD</span><i>→</i><span>Kyverno</span><i>→</i><span>EKS</span></div>
+        <ul class="tags" style="margin-top:14px"><li>Terraform</li><li>Amazon EKS</li><li>Argo CD</li><li>Kyverno</li><li>cosign</li><li>Syft</li><li>Trivy</li><li>GitHub Actions</li></ul>
         <div class="btn-row"><a class="btn btn-primary" href="https://github.com/abdiarale86/aws-eks-gitops-microservices-platform" target="_blank" rel="noopener">View on GitHub ↗</a></div>
       </div>
       <ul class="points">
-        <li><strong>Infrastructure</strong>Terraform provisions the network and the EKS cluster.</li>
-        <li><strong>Delivery</strong>Argo CD syncs Helm releases from Git, so Git is the source of truth for what runs.</li>
-        <li><strong>Status</strong>In progress. A full case study will follow when it ships.</li>
+        <li><strong>Supply chain</strong>Trivy blocks fixable critical CVEs; every image gets a CycloneDX SBOM and a keyless Sigstore signature. No signing keys exist to leak.</li>
+        <li><strong>Admission control</strong>Kyverno 1.20 policies reject images not signed by this repo’s <code>main</code> workflows, images from outside ECR, and containers that run as root.</li>
+        <li><strong>Identity</strong>GitHub OIDC instead of stored AWS keys; EKS Pod Identity per controller; pods blocked from the node’s instance metadata.</li>
+        <li><strong>GitOps</strong>CI never touches the cluster. It commits image digests to Git, and Argo CD deploys them. Rollback is a <code>git revert</code>.</li>
       </ul>
     </article>
   </div>

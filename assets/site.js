@@ -97,7 +97,7 @@
     { t: 'Experience', u: '/experience', k: 'page', d: 'octelligence cbsa softchoice work history' },
     { t: 'About', u: '/about', k: 'page', d: 'bio education certifications skills' },
     { t: 'Contact', u: '/contact', k: 'page', d: 'email linkedin github hire message question form' },
-    { t: 'GitOps Microservices Platform on Amazon EKS', u: '/projects#eks-gitops', k: 'project', d: 'eks argo cd helm terraform online boutique gitops kubernetes in progress' },
+    { t: 'Secure GitOps Platform on Amazon EKS', u: '/projects#eks-gitops', k: 'project', d: 'eks argo cd helm terraform online boutique gitops kubernetes kyverno cosign sigstore sbom syft trivy supply chain security' },
     { t: 'Case study: Retiring a shared AWS root account', u: '/projects/nexacore-iam', k: 'case study', d: 'nexacore iam cloudtrail mfa least privilege terraform root access audit' },
     { t: 'Case study: ServiceHub three-tier AWS platform', u: '/projects/servicehub', k: 'case study', d: 'servicehub terraform modules vpc alb asg rds redis nat imdsv2 security groups' },
     { t: 'Case study: Secure file hosting', u: '/projects/secure-file-hosting', k: 'case study', d: 'node express mongodb jwt bcrypt multer auth upload ownership' },

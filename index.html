@@ -179,10 +179,13 @@
         <a class="row-link" href="/projects#eks-gitops">
           <span class="row-index">04</span>
           <div class="row-body">
-            <span class="row-kicker">Kubernetes · GitOps · AWS</span>
-            <h3 class="row-title">GitOps microservices platform on Amazon EKS <span class="badge-wip">in progress</span></h3>
-            <p class="row-text">An Amazon EKS platform for Google’s Online Boutique demo. Terraform provisions the infrastructure and Argo CD deploys Helm releases from Git.</p>
-            <ul class="tags"><li>Terraform</li><li>Amazon EKS</li><li>Argo CD</li><li>Helm</li></ul>
+            <span class="row-kicker">Kubernetes · GitOps · Supply-chain security</span>
+            <h3 class="row-title">Secure GitOps platform on Amazon EKS</h3>
+            <dl class="row-problem">
+              <dt class="prob">Problem</dt><dd>Clusters run whatever image they’re given: no proof it came from your pipeline, no record of what’s inside, and <code>kubectl apply</code> bypasses CI entirely.</dd>
+              <dt class="fix">Fix</dt><dd>CI scans, signs (keyless) and attaches an SBOM to every image; Kyverno rejects anything unsigned, unhardened or from outside ECR. Argo CD deploys from Git.</dd>
+            </dl>
+            <ul class="tags"><li>Terraform</li><li>Amazon EKS</li><li>Argo CD</li><li>Kyverno</li><li>cosign</li><li>Trivy</li></ul>
           </div>
           <span class="row-cta">Details <span class="arrow-right" aria-hidden="true">→</span></span>
         </a>
