@@ -47,9 +47,25 @@
 <section class="section" style="padding-top:0">
   <div class="container">
     <ol class="project-list">
-      <li class="project-row" data-reveal>
-        <a class="row-link" href="/projects/nexacore-iam">
+      <li class="project-row" id="eks-gitops" data-reveal>
+        <a class="row-link" href="/projects/eks-gitops-platform">
           <span class="row-index">01</span>
+          <div class="row-body">
+            <span class="row-kicker">Kubernetes · GitOps · Supply-chain security</span>
+            <h2 class="row-title">Secure GitOps platform on Amazon EKS</h2>
+            <dl class="row-problem">
+              <dt class="prob">Problem</dt><dd>Clusters run whatever image they’re given: no proof it came from the pipeline, no record of what’s inside, and <code>kubectl apply</code> bypasses CI.</dd>
+              <dt class="fix">Fix</dt><dd>Every image is scanned, signed (keyless) and given an SBOM; Kyverno rejects anything unsigned, unhardened or from outside ECR. Argo CD deploys from Git.</dd>
+              <dt>Solved</dt><dd>Kyverno 1.20 dropping the classic policy engine, immutable tags blocking SBOMs, a load balancer controller that couldn’t find its VPC.</dd>
+            </dl>
+            <div class="flow" role="group" aria-label="Delivery path"><span>Trivy</span><i>→</i><span>ECR</span><i>→</i><span>SBOM + cosign</span><i>→</i><span>Argo CD</span><i>→</i><span>Kyverno</span><i>→</i><span>EKS</span></div>
+          </div>
+          <span class="row-cta">Case study <span class="arrow-right" aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li class="project-row" data-reveal style="--i:1">
+        <a class="row-link" href="/projects/nexacore-iam">
+          <span class="row-index">02</span>
           <div class="row-body">
             <span class="row-kicker">Security · IAM · Terraform</span>
             <h2 class="row-title">Retiring a shared AWS root account</h2>
@@ -63,9 +79,9 @@
           <span class="row-cta">Case study <span class="arrow-right" aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li class="project-row" data-reveal style="--i:1">
+      <li class="project-row" data-reveal style="--i:2">
         <a class="row-link" href="/projects/servicehub">
-          <span class="row-index">02</span>
+          <span class="row-index">03</span>
           <div class="row-body">
             <span class="row-kicker">Infrastructure as Code · AWS</span>
             <h2 class="row-title">ServiceHub: a three-tier platform built to stay up</h2>
@@ -79,9 +95,9 @@
           <span class="row-cta">Case study <span class="arrow-right" aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li class="project-row" data-reveal style="--i:2">
+      <li class="project-row" data-reveal style="--i:3">
         <a class="row-link" href="/projects/secure-file-hosting">
-          <span class="row-index">03</span>
+          <span class="row-index">04</span>
           <div class="row-body">
             <span class="row-kicker">Node.js · Express · MongoDB</span>
             <h2 class="row-title">Secure file hosting</h2>
@@ -97,22 +113,6 @@
       </li>
     </ol>
 
-    <article class="project-detail" id="eks-gitops" data-reveal style="margin-top:28px">
-      <div>
-        <span class="row-kicker">Amazon EKS · GitOps · Supply-chain security</span>
-        <h2>Secure GitOps platform on Amazon EKS</h2>
-        <p>An EKS platform running Google’s Online Boutique (11 gRPC microservices) where the cluster only runs images this repository’s pipeline built, scanned, signed and described with an SBOM. Anything else is rejected at admission, even if someone applies it by hand with <code>kubectl</code>.</p>
-        <div class="flow" style="margin-top:18px" role="group" aria-label="Delivery path"><span>Trivy</span><i>→</i><span>ECR</span><i>→</i><span>SBOM + cosign</span><i>→</i><span>Argo CD</span><i>→</i><span>Kyverno</span><i>→</i><span>EKS</span></div>
-        <ul class="tags" style="margin-top:14px"><li>Terraform</li><li>Amazon EKS</li><li>Argo CD</li><li>Kyverno</li><li>cosign</li><li>Syft</li><li>Trivy</li><li>GitHub Actions</li></ul>
-        <div class="btn-row"><a class="btn btn-primary" href="https://github.com/abdiarale86/aws-eks-gitops-microservices-platform" target="_blank" rel="noopener">View on GitHub ↗</a></div>
-      </div>
-      <ul class="points">
-        <li><strong>Supply chain</strong>Trivy blocks fixable critical CVEs; every image gets a CycloneDX SBOM and a keyless Sigstore signature. No signing keys exist to leak.</li>
-        <li><strong>Admission control</strong>Kyverno 1.20 policies reject images not signed by this repo’s <code>main</code> workflows, images from outside ECR, and containers that run as root.</li>
-        <li><strong>Identity</strong>GitHub OIDC instead of stored AWS keys; EKS Pod Identity per controller; pods blocked from the node’s instance metadata.</li>
-        <li><strong>GitOps</strong>CI never touches the cluster. It commits image digests to Git, and Argo CD deploys them. Rollback is a <code>git revert</code>.</li>
-      </ul>
-    </article>
   </div>
 </section>
 </main>
