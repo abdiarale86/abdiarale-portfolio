@@ -61,6 +61,7 @@
       <a href="#solved">Problems I solved</a>
       <a href="#decisions">Key decisions</a>
       <a href="#code">In the code</a>
+      <a href="#proof">Proof it works</a>
       <a href="#verify">How I verified it</a>
       <a href="#learned">What I learned</a>
     </nav>
@@ -164,6 +165,12 @@
             <p><b class="s">Risk</b>The “Kyverno is down” alert matched a guessed metrics job name, so it would never have found a target and would always be firing.</p>
             <p><b class="f">Fix</b>Rendered the Kyverno chart, read the real metrics Service name, and matched on that.</p>
           </article>
+            <article>
+            <span class="n">06</span>
+            <h3>The first real deploy hit three more problems</h3>
+            <p><b class="s">Symptom</b>Nodes never launched; then every Service creation failed with <code>x509: certificate signed by unknown authority</code>; then Grafana kept restarting.</p>
+            <p><b class="f">Fix</b>The AWS account was on the Free plan, which refuses <code>t3.large</code>, so I switched to the eligible <code>m7i-flex.large</code> (same 2 vCPU / 8 GiB). The Load Balancer Controller chart regenerates its webhook certificate on every Argo CD render, so I told Argo CD to ignore those fields and start the controller first. Grafana was OOMKilled at 256 MiB, so I raised the limit and switched it to Recreate (its volume is ReadWriteOnce).</p>
+          </article>
         </div>
       </section>
 
@@ -204,13 +211,50 @@ attestations:
 cosign attest --yes --type cyclonedx --predicate sbom.cdx.json <span class="s">"$IMAGE"</span></pre>
       </section>
 
+      <section id="proof">
+        <h2>Proof it works</h2>
+        <p>Deployed to a real AWS account and torn down afterwards. Every screenshot is from that run.</p>
+        <div class="shots">
+          <figure class="shot">
+            <a href="/assets/eks/admission.png" target="_blank" rel="noopener"><img src="/assets/eks/admission.png" alt="Terminal: Kyverno rejects a Docker Hub image, an unsigned image from the project's own ECR, and a signed image that runs as root, each with the policy's message." loading="lazy" width="1230" height="560"></a>
+            <figcaption><strong>Admission control.</strong> Three attempts, three rejections: a Docker Hub image, a hardened image from our own ECR that CI never signed (<em>“no signatures found”</em>), and a correctly signed image that runs as root.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="/assets/eks/trivy.png" target="_blank" rel="noopener"><img src="/assets/eks/trivy.png" alt="Trivy finds 6 fixable CRITICAL vulnerabilities in redis 7.4.6-alpine and the pipeline stops." loading="lazy" width="1550" height="945"></a>
+            <figcaption><strong>The gate in action.</strong> On the first real run, Trivy blocked 10 of 11 upstream images and redis for fixable CRITICAL CVEs. I synced to patched upstream code, patched the rest myself (pip removed from runtime images, npm overrides, <code>apk upgrade</code>), and only then did anything reach ECR.</figcaption>
+          </figure>
+          <div class="shots-2">
+            <figure class="shot">
+              <a href="/assets/eks/argocd-apps.jpg" target="_blank" rel="noopener"><img src="/assets/eks/argocd-apps.jpg" alt="Argo CD showing 8 applications, all Healthy and Synced." loading="lazy" width="1596" height="697"></a>
+              <figcaption><strong>GitOps.</strong> Argo CD runs the whole platform from Git: 8 applications, all Healthy and Synced.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/eks/argocd-tree.jpg" target="_blank" rel="noopener"><img src="/assets/eks/argocd-tree.jpg" alt="Argo CD resource tree: internet to ALB to ingress to frontend service and pods, plus every microservice healthy." loading="lazy" width="1238" height="781"></a>
+              <figcaption><strong>The app.</strong> Internet → ALB → Ingress → frontend, and every microservice healthy, each running a verified, digest-pinned image.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/eks/github-build.jpg" target="_blank" rel="noopener"><img src="/assets/eks/github-build.jpg" alt="GitHub Actions Build run: 11 services built in parallel then released to dev." loading="lazy" width="1598" height="803"></a>
+              <figcaption><strong>Pipeline.</strong> All 11 services built, scanned, signed and given an SBOM in parallel, then released to dev through an automatically merged pull request.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/eks/grafana.jpg" target="_blank" rel="noopener"><img src="/assets/eks/grafana.jpg" alt="Grafana dashboard with CPU and memory usage per pod in the online-boutique namespace." loading="lazy" width="1587" height="826"></a>
+              <figcaption><strong>Observability.</strong> Prometheus and Grafana, installed by Argo CD, showing per-pod CPU and memory for the shop.</figcaption>
+            </figure>
+          </div>
+          <figure class="shot">
+            <a href="/assets/eks/shop-live.jpg" target="_blank" rel="noopener"><img src="/assets/eks/shop-live.jpg" alt="Online Boutique storefront served from an AWS load balancer, showing an AWS platform banner." loading="lazy" width="1598" height="814"></a>
+            <figcaption><strong>Live.</strong> The storefront served through the AWS load balancer on EKS.</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section id="verify">
         <h2>How I verified it</h2>
         <ul class="bullets">
           <li><strong>Policy tests:</strong> 15 Kyverno CLI tests prove each policy admits a good pod and rejects the bad ones (Docker Hub image, <code>:latest</code>, root container, missing limits).</li>
           <li><strong>The chart passes its own rules:</strong> every Deployment the Helm chart renders is checked against the policies: 48 checks, 0 failures.</li>
           <li><strong>Schemas:</strong> kubeconform validates all 50 rendered Kubernetes objects and the Argo CD and Prometheus custom resources.</li>
-          <li><strong>Infrastructure:</strong> <code>terraform validate</code>, tflint and checkov (0 failures, every skip justified inline), then a real <code>terraform plan</code> against AWS: 78 resources, 0 errors.</li>
+          <li><strong>Infrastructure:</strong> <code>terraform validate</code>, tflint and checkov (0 failures, every skip justified inline), then deployed to a real AWS account (78 resources) and torn down afterwards.</li>
           <li><strong>CI on every change:</strong> five parallel jobs (Terraform, secret scan, Semgrep, Kubernetes, workflow lint) on every pull request. Every GitHub Action is pinned to a commit SHA.</li>
         </ul>
       </section>

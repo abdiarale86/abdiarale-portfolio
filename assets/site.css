@@ -622,3 +622,14 @@ html[data-theme="light"] .theme-btn .icon-moon { display: none; }
 .sd-instance small { color: var(--faint); font-size: 9.5px; margin-left: 2px; }
 .sd-instance i { white-space: nowrap; }
 .sd-node strong { white-space: nowrap; }
+
+/* ---------- Case study screenshots ---------- */
+.shots { display: grid; gap: 22px; }
+.shot { margin: 0; display: grid; gap: 10px; }
+.shot a { display: block; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface); transition: border-color var(--fast); }
+.shot a:hover { border-color: var(--accent); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { color: var(--muted); font-size: 14.5px; }
+.shot figcaption strong { color: var(--text); font-weight: 600; }
+.shots-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+@media (max-width: 760px) { .shots-2 { grid-template-columns: 1fr; } }
